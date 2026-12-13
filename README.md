@@ -1,166 +1,132 @@
-<h1 align="center">
-    <br>
-    <a href="https://easyappointments.org">
-        <img src="https://raw.githubusercontent.com/alextselegidis/easyappointments/develop/logo.png" alt="Easy!Appointments" width="150">
-    </a>
-    <br>
-    Easy!Appointments
-    <br>
-</h1>
+# Easy!Appointments — دليل التشغيل بالعربي
 
-<h4 align="center">
-    A powerful, self-hosted appointment scheduling platform built for flexibility.
-</h4>
-
-<p align="center">
-  <img alt="License" src="https://img.shields.io/github/license/alextselegidis/easyappointments?style=for-the-badge">
-  <img alt="Latest Release" src="https://img.shields.io/github/v/release/alextselegidis/easyappointments?style=for-the-badge">
-  <img alt="Downloads" src="https://img.shields.io/github/downloads/alextselegidis/easyappointments/total?style=for-the-badge">
-  <a href="https://discord.com/invite/UeeSkaw">
-    <img alt="Discord" src="https://img.shields.io/badge/chat-on%20discord-7289da?style=for-the-badge&logo=discord&logoColor=white">
-  </a>
-</p>
-
-<p align="center">
-  <a href="#why-easyappointments">Why Easy!Appointments</a> •
-  <a href="#features">Features</a> •
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#installation">Installation</a> •
-  <a href="#license">License</a>
-</p>
+> **الريبو ده فورك من مشروع [Easy!Appointments](https://github.com/alextselegidis/easyappointments) الأصلي
+> للمؤلف Alex Tselegidis.** الكود **زي ما هو بالحرف، بدون أي تعديل مننا**.
+> الترخيص **GPL-3.0** للكود، والمحتوى CC BY 3.0.
+> اقرأ [ATTRIBUTION.md](ATTRIBUTION.md) قبل أي استخدام تجاري. النسخة الإنجليزية من الـREADME الأصلي
+> محفوظة زي ما هي في [README.original.md](README.original.md).
 
 ---
 
-<p align="center">
-  <strong>Looking for advanced capabilities?</strong><br>
-  Explore premium features and professional services at
-  <a href="https://easyappointments.org/premium" target="_blank">easyappointments.org/premium</a>.
-</p>
+## 1) المشروع بيعمل إيه
 
----
+نظام حجز مواعيد أونلاين، بيتثبت على سيرفرك وبيشتغل من المتصفح:
 
-![screenshot](screenshot.png)
+- صفحة حجز عامة: العميل يختار الخدمة، والموظف (المزوّد)، والميعاد المتاح
+- تقويم إدارة لكل مزوّد خدمة، ومواعيد بتتزامن مع Google Calendar
+- خدمات بمدد وأسعار، ومواعيد عمل وقواعد حجز (أقل مدة قبل الحجز، حد أقصى للمواعيد، ...)
+- إشعارات إيميل تلقائية للعميل والمزوّد، وإلغاء/تأكيد من لينك في الإيميل
+- مستخدمين بثلاث أدوار: مدير، مزوّد خدمة، سكرتير
+- واجهة متعددة اللغات، **فيه عربي جاهز** (`application/language/arabic`)
+- REST API لو محتاج تربطه بموقع أو نظام تاني
 
-## 🚀 Why Easy!Appointments
+مناسب لعيادة، مركز تجميل، صالة رياضية، ورشة، أو أي حد بيشتغل بمواعيد.
 
-**Easy!Appointments** is an open-source scheduling system that gives you full control over your booking workflow.
+## 2) المتطلبات
 
-It is designed to adapt to your business — whether you need simple appointment booking or more advanced scheduling logic.
+| المطلوب | التفاصيل |
+|---|---|
+| PHP | 8.2 أو أحدث |
+| إضافات PHP | `curl`, `json`, `mbstring`, `gd`, `simplexml`, `fileinfo` |
+| قاعدة البيانات | MySQL 5.7+ |
+| السيرفر | Apache 2.4+ (أو Nginx) |
+| اختياري | حساب Google Cloud لو عايز مزامنة Google Calendar (محتاج `php_curl`) |
 
-**Key advantages:**
+## 3) التركيب على استضافة عادية (الطريقة الموصى بها)
 
-- Fully self-hosted — your data stays under your control
-- Highly customizable and flexible
-- Integrates with your existing website and database
-- Free for both personal and commercial use
+1. **قاعدة البيانات:** اعمل قاعدة MySQL ومستخدم ليها، وسجّل الاسم والباسورد.
+2. **الملفات:** ارفع ملفات المشروع على السيرفر (FTP أو File Manager) في مجلد زي
+   `easyappointments`. اللينك هيبقى `https://your-domain.com/easyappointments`.
+3. **الصلاحيات:** خلي مجلد `storage` قابل للكتابة:
+   ```bash
+   chmod -R 755 storage
+   ```
+4. **الإعدادات:** انسخ `config-sample.php` لـ `config.php` وعدّل:
+   ```php
+   const BASE_URL = 'https://your-domain.com/easyappointments';  // من غير / في الآخر
+   const DB_HOST = 'localhost';
+   const DB_NAME = 'اسم_قاعدة_البيانات';
+   const DB_USERNAME = 'المستخدم';
+   const DB_PASSWORD = 'الباسورد';
+   ```
+5. **المثبّت:** افتح لينك التركيب في المتصفح، هيظهرلك معالج إعداد: اكتب بيانات حساب الأدمن
+   وبيانات الشركة واضغط **Install**.
+6. **بعد التركيب:** ادخل لوحة الإدارة على `https://your-domain.com/easyappointments/index.php/calendar`.
 
----
+لو السيرفر فيه reverse proxy (Cloudflare أو Nginx Proxy Manager مثلاً)، اضبط المتغير `PROXY_IPS`
+بعنوان الـproxy، وإلا كل الزوار هيتحسبوا IP واحد والحد الأقصى للطلبات هيضرب.
 
-## ✨ Features
-
-Built to support a wide range of scheduling needs:
-
-- Appointment and customer management
-- Service and provider organization
-- Working plans and booking rules
-- Google Calendar synchronization
-- Email notification system
-- Multi-language interface
-- Self-hosted deployment
-- Active open-source community
-
----
-
-## ⚡ Quick Start (Development)
-
-Clone and run the project locally using the provided Docker Compose environment:
+## 4) التركيب بـ Docker (للتجربة والتطوير)
 
 ```bash
-# Clone the repository
-git clone https://github.com/alextselegidis/easyappointments.git
-
-# Navigate into the project
+git clone https://github.com/mrsedik/easyappointments.git
 cd easyappointments
-
-# Start the Docker environment
 docker compose up
 ```
 
-Then open a second terminal and enter the application container:
+وفي تيرمنال تاني جوه الحاوية:
 
-```bash id="app-shell"
+```bash
 docker compose exec php-fpm bash
-```
-
-Inside the container, install dependencies:
-
-```bash id="deps"
 npm install && composer install
-```
-
-Start the development watcher:
-
-```bash id="dev"
-npm start
-```
-
-Build production assets:
-
-```bash id="build"
 npm run build
 ```
 
-> Note: Works on Windows (WSL recommended), macOS, and Linux using Docker Compose.
+ده إعداد تطوير، مش إعداد إنتاج.
 
----
+## 5) إعداد أول مرة (بالترتيب)
 
-## 🏗️ Installation (Production)
+1. **Settings ← Business Logic:** أيام وساعات العمل، وقواعد الحجز (أقل مدة قبل الحجز، أقصى مدة،
+   إلخ). ده الافتراضي لأي مزوّد جديد.
+2. **Services:** الخدمات اللي العميل يقدر يحجزها، بمدة وسعر لكل خدمة.
+3. **Users ← Providers:** الموظفين اللي بيقدموا الخدمات، وحدد لكل واحد خدماته وساعات عمله.
+4. **Users ← Secretaries:** لو فيه حد بيدير الحجوزات لفريق، وحدد المزوّدين اللي يديرهم.
+5. **Settings ← Email:** بيانات SMTP عشان إشعارات الحجز تتبعت فعلًا (باسورد الإيميل بيتخزن مشفر).
+6. **Google Calendar (اختياري):** من صفحة المزوّد، اربط تقويمه.
+7. **اللغة:** كل مستخدم يقدر يختار العربي من إعداداته.
+8. **صفحة الحجز:** افتحها واعمل حجز تجريبي، وتأكد إنه ظهر في التقويم ووصل الإيميل.
+9. حط لينك «احجز ميعاد» على موقعك أو صفحتك.
 
-### Requirements
+## 6) الأدوار
 
-- Apache or Nginx
-- PHP 8.2+
-- MySQL database
+| الدور | بيعمل إيه |
+|---|---|
+| **Admin** | كل حاجة: إعدادات، خدمات، مستخدمين، تقويم كل المزوّدين |
+| **Provider** | تقويمه هو، ومواعيده، وساعات عمله وخدماته |
+| **Secretary** | يدير الحجوزات للمزوّدين المحددين له، من غير صلاحيات الإعدادات |
+| **Customer** | مش مستخدم في النظام: بيحجز من الصفحة العامة من غير تسجيل دخول |
 
-### Steps
+## 7) النسخ الاحتياطي والاسترجاع
 
-1. Create a database (or use an existing one)
-2. Upload the `easyappointments` folder to your server
-3. Ensure the `storage` directory is writable
-4. Rename `config-sample.php` to `config.php`
-5. Update configuration values
-6. Open the application in your browser and follow the setup wizard
+1. **قاعدة البيانات:**
+   ```bash
+   mysqldump --single-transaction -u USER -p DBNAME > ea-$(date +%F).sql
+   ```
+2. **ملف `config.php`** (بيانات الاتصال والإعدادات ومفاتيح التكامل).
+3. **مجلد `storage`** (اللوجات والملفات المؤقتة) — مش بيانات حجز، بس بيوفر وقت في التشخيص.
 
-Once completed, the system is ready to use.
+الاسترجاع: `mysql -u USER -p DBNAME < ea-2026-12-14.sql` وبعدها رجّع `config.php`.
+خد نسخة قبل أي تحديث، وخليها في مكان بره السيرفر.
 
----
+## 8) التحديث
 
-## 📚 Resources
+راجع `docs/update-guide.md` في الريبو. القاعدة: نسخة احتياطية كاملة، بعدها استبدال الملفات، وبعدها
+شغّل خطوات التحديث لو النسخة الجديدة فيها تغييرات على قاعدة البيانات.
 
-- Website: [https://easyappointments.org](https://easyappointments.org)
-- Issues: [https://github.com/alextselegidis/easyappointments/issues](https://github.com/alextselegidis/easyappointments/issues)
-- Support Group: [https://groups.google.com/forum/#!forum/easy-appointments](https://groups.google.com/forum/#!forum/easy-appointments)
-- Discord: [https://discord.com/invite/UeeSkaw](https://discord.com/invite/UeeSkaw)
+## 9) الترخيص — نقطة مهمة لو هتبيعه كخدمة
 
----
+المشروع **GPL-3.0**. بالبلدي:
 
-## 📜 License
+- **تركيب على سيرفر العميل:** لازم تسلّمه السورس كامل (أو تعرضه عليه)، وأي تعديل تعمله وتوزّعه
+  بيبقى بنفس ترخيص GPL-3.
+- **تشغيل على سيرفرك والعميل بيدخل من المتصفح:** مش ملزم تسلّم السورس (ده الفرق بين GPL و AGPL).
+- **ممنوع** تعمل نسخة مقفولة أو تشيل إسناد المؤلف الأصلي.
+- لو عملت تعديلات، لازم توضّح إنها تعديلاتك إنت، وتاريخها، ومين عملها.
 
-- Code: GPL v3.0
-- Content: CC BY 3.0
+## 10) روابط
 
----
-
-## 👤 Author
-
-- Website: [https://alextselegidis.com](https://alextselegidis.com)
-- GitHub: [https://github.com/alextselegidis](https://github.com/alextselegidis)
-- Twitter: [https://twitter.com/AlexTselegidis](https://twitter.com/AlexTselegidis)
-
----
-
-## 🔥 More Projects
-
-- [Plainpad · Self-Hosted Note Taking](https://github.com/alextselegidis/plainpad)
-- [Clientverse · CRM Application](https://github.com/alextselegidis/clientverse)
-- [Timecrack · Time Tracking](https://github.com/alextselegidis/timecrack)
+- المشروع الأصلي: https://github.com/alextselegidis/easyappointments
+- موقع المشروع: https://easyappointments.org
+- الفورك بتاعنا: https://github.com/mrsedik/easyappointments
+- الترخيص والإسناد: [ATTRIBUTION.md](ATTRIBUTION.md)
+- الـREADME الأصلي بالإنجليزي: [README.original.md](README.original.md)
